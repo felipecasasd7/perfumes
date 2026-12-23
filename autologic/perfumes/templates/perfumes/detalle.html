@@ -1,0 +1,65 @@
+{% load static %}{% load perfumes_formatos %}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ perfume.nombre }} | JEAN PAUL PARFUMS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'perfumes/perfumes.css' %}">
+</head>
+<body class="detail-page">
+<nav class="navbar navbar-expand-lg navbar-dark"><div class="container"><a class="navbar-brand" href="{% url 'perfumes:catalogo' %}">JEAN PAUL PARFUMS<span>.</span></a><div class="d-flex align-items-center gap-3"><a class="nav-link" href="{% url 'perfumes:pedido' %}">Mi pedido <span class="cart-count" data-cart-count>0</span></a><a class="nav-link" href="{% url 'perfumes:catalogo' %}">← Volver al catálogo</a></div></div></nav>
+<main class="container detail-wrap" data-live="detalle">
+<div class="breadcrumbs"><a href="{% url 'perfumes:catalogo' %}">Inicio</a><span>›</span><a href="{% url 'perfumes:catalogo' %}#catalogo">Perfumes</a><span>›</span><span>{{ perfume.marca }} {{ perfume.nombre }}</span></div>
+<div class="detail-grid">
+<div class="detail-gallery"><div class="detail-main-image">{% if perfume.imagen_catalogo %}<img src="{{ perfume.imagen_catalogo }}" alt="{{ perfume.nombre }}">{% else %}<div class="bottle-placeholder"><span>L</span></div>{% endif %}</div></div>
+<section class="detail-info">
+<p class="detail-brand">{{ perfume.marca }}{% if perfume.marca_catalogo %} · {{ perfume.marca_catalogo.nombre }}{% endif %}</p>
+<span class="product-type">{{ perfume.get_tipo_producto_display }}</span><h1>{{ perfume.nombre }}</h1>
+<div class="scent-tags"><span>{{ perfume.get_familia_display }}</span><span>{{ perfume.get_genero_display }}</span>{% if perfume.concentracion %}<span>{{ perfume.concentracion }}</span>{% endif %}</div>
+<p class="detail-description">{{ perfume.descripcion|default:"Una fragancia seleccionada para acompañar tu estilo y personalidad." }}</p>
+<div class="scent-notes">
+<div><small>NOTAS DE SALIDA</small><p>{{ perfume.notas_salida|default:"Por definir" }}</p></div>
+<div><small>NOTAS DE CORAZÓN</small><p>{{ perfume.notas_corazon|default:"Por definir" }}</p></div>
+<div><small>NOTAS DE FONDO</small><p>{{ perfume.notas_fondo|default:"Por definir" }}</p></div>
+</div>
+<div class="presentation-heading"><div><small>ELIGE TU PRESENTACIÓN</small><h2>Encuentra tu tamaño</h2></div><span>ML / PRECIO</span></div>
+{% if variantes %}<div class="variant-grid" id="variantGrid">{% for variante in variantes %}
+<button type="button" class="variant-card {% if forloop.first %}selected{% endif %}" data-price="{{ variante.precio|floatformat:0 }}" data-variant-id="{{ variante.pk }}" data-variant-label="{{ variante.get_presentacion_display }} · {{ variante.mililitros }} ml" data-stock="{{ variante.stock }}">
+{% if variante.imagen %}<img src="{{ variante.imagen.url }}" alt="">{% elif perfume.imagen_catalogo %}<img src="{{ perfume.imagen_catalogo }}" alt="">{% else %}<span class="variant-bottle">L</span>{% endif %}
+<span class="variant-size">{{ variante.mililitros }} ML</span><small>{{ variante.get_presentacion_display }}</small><strong>{{ variante.precio|cop }}</strong><em>{% if variante.stock > 0 %}En stock{% else %}Consultar disponibilidad{% endif %}</em>
+</button>{% endfor %}</div>
+{% else %}<div class="no-variants">Las presentaciones y precios estarán disponibles próximamente. Contáctanos para consultar tamaños.</div>{% endif %}
+<div class="detail-purchase"><div class="selected-price"><small>PRECIO DE LA PRESENTACIÓN</small><strong id="selectedPrice">{% if variantes %}{{ variantes.0.precio|cop }}{% else %}{{ perfume.precio|cop }}{% endif %}</strong></div>
+<button type="button" class="gold-button add-to-cart"
+{% if not variantes %}disabled{% endif %}
+data-perfume-id="{{ perfume.pk }}" data-perfume="{{ perfume.marca }} {{ perfume.nombre }}"
+data-variant-id="{% if variantes %}{{ variantes.0.pk }}{% endif %}"
+data-variant-label="{% if variantes %}{{ variantes.0.get_presentacion_display }} · {{ variantes.0.mililitros }} ml{% endif %}"
+data-price="{% if variantes %}{{ variantes.0.precio }}{% else %}0{% endif %}"
+data-stock="{% if variantes %}{{ variantes.0.stock }}{% else %}0{% endif %}">
+Agregar al pedido <span>＋</span></button></div>
+<p class="detail-footnote">La disponibilidad puede variar. Los decants se envasan en atomizadores individuales según el volumen seleccionado.</p>
+</section></div>
+{% if relacionados %}<section class="related-products"><div class="section-top"><h2>También te puede interesar</h2><span>JEAN PAUL PARFUMS SELECTION</span></div><div class="row g-3">{% for item in relacionados %}<div class="col-6 col-md-3"><a class="related-card" href="{% url 'perfumes:detalle' item.pk %}">{% if item.imagen_catalogo %}<img src="{{ item.imagen_catalogo }}" alt="{{ item.nombre }}">{% endif %}<small>{{ item.marca }}</small><strong>{{ item.nombre }}</strong></a></div>{% endfor %}</div></section>{% endif %}
+</main>
+<script src="{% static 'perfumes/carrito.js' %}"></script>
+<script>window.CATALOGO_VERSION_URL="{% url 'perfumes:version' %}";window.CATALOGO_VERSION={{ version_catalogo }};</script>
+<script>
+/* Delegación de eventos: sigue funcionando cuando la zona se repinta en vivo. */
+document.addEventListener('click',e=>{
+ const card=e.target.closest('.variant-card'); if(!card)return;
+ document.querySelectorAll('.variant-card').forEach(item=>item.classList.remove('selected'));
+ card.classList.add('selected');
+ const addButton=document.querySelector('.add-to-cart');
+ if(addButton){
+   addButton.dataset.variantId=card.dataset.variantId;
+   addButton.dataset.variantLabel=card.dataset.variantLabel;
+   addButton.dataset.price=card.dataset.price;
+   addButton.dataset.stock=card.dataset.stock;
+ }
+ document.getElementById('selectedPrice').textContent=new Intl.NumberFormat('es-CO',{style:'currency',currency:'COP',maximumFractionDigits:0}).format(Number(card.dataset.price||0));
+});
+</script>
+<script src="{% static 'perfumes/live.js' %}"></script></body></html>

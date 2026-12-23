@@ -1,0 +1,204 @@
+/* ==========================================================================
+   JEAN PAUL PARFUMS · Panel de administración — tema "Noir & Oro"
+   Sobrescribe las variables nativas del admin de Django, así formularios,
+   tablas, filtros, autocompletado y mensajes heredan el estilo sin parches.
+   Tema oscuro fijo (no depende del modo claro/oscuro del sistema).
+   ========================================================================== */
+
+html, html[data-theme="light"], html[data-theme="dark"], :root {
+  color-scheme: dark;
+
+  --jp-gold: #c8ad7f;
+  --jp-gold-soft: #ead8b7;
+  --jp-gold-deep: #8f7648;
+  --jp-ink: #08090c;
+  --jp-radius: 14px;
+  --jp-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+
+  --primary: #c8ad7f;
+  --secondary: #a98c5c;
+  --accent: #ead8b7;
+  --primary-fg: #f4efe6;
+
+  --body-fg: #d9d6cf;
+  --body-bg: #0e1014;
+  --body-quiet-color: #9a9a9f;
+  --body-medium-color: #c4c1ba;
+  --body-loud-color: #ffffff;
+
+  --header-color: #d9d6cf;
+  --header-branding-color: var(--jp-gold);
+  --header-bg: #08090c;
+  --header-link-color: var(--jp-gold-soft);
+
+  --breadcrumbs-fg: #9a9a9f;
+  --breadcrumbs-link-fg: var(--jp-gold-soft);
+  --breadcrumbs-bg: #12151b;
+
+  --link-fg: #dcc596;
+  --link-hover-color: #ffffff;
+  --link-selected-fg: var(--jp-gold);
+
+  --hairline-color: #232731;
+  --border-color: #343946;
+  --error-fg: #ff8a80;
+
+  --message-debug-bg: #262a33;
+  --message-info-bg: #16324a;
+  --message-success-bg: #12361f;
+  --message-warning-bg: #3d2f10;
+  --message-error-bg: #451616;
+  --message-debug-icon: url(../img/icon-debug-dark.svg);
+  --message-info-icon: url(../img/icon-info-dark.svg);
+  --message-success-icon: url(../img/icon-yes-dark.svg);
+  --message-warning-icon: url(../img/icon-alert-dark.svg);
+  --message-error-icon: url(../img/icon-no-dark.svg);
+
+  --darkened-bg: #161920;
+  --selected-bg: #1d212a;
+  --selected-row: #2a2417;
+
+  --button-fg: #101116;
+  --button-bg: var(--jp-gold);
+  --button-hover-bg: var(--jp-gold-soft);
+  --default-button-bg: var(--jp-gold);
+  --default-button-hover-bg: var(--jp-gold-soft);
+  --close-button-bg: #2a2e38;
+  --close-button-hover-bg: #3a3f4c;
+  --delete-button-bg: #b3261e;
+  --delete-button-hover-bg: #d13b32;
+
+  --object-tools-fg: #101116;
+  --object-tools-bg: var(--jp-gold);
+  --object-tools-hover-bg: var(--jp-gold-soft);
+
+  --font-family-primary: "DM Sans", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Base ---------- */
+body { background: var(--body-bg); background-image: radial-gradient(1200px 500px at 85% -10%, #2a2217 0%, transparent 60%); background-attachment: fixed; }
+#container { background: transparent; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--jp-gold); outline-offset: 2px;
+}
+.theme-toggle { display: none !important; }            /* el tema es fijo */
+
+/* ---------- Cabecera ---------- */
+#header {
+  position: sticky; top: 0; z-index: 40;
+  padding: 14px 32px; background: rgba(8, 9, 12, .92); backdrop-filter: blur(10px);
+  border-bottom: 1px solid #2c2a25; box-shadow: 0 1px 0 #c8ad7f33, var(--jp-shadow);
+}
+#branding { order: 0; flex: 1; }
+#branding #site-name a { font: 700 1.25rem/1.2 Georgia, "Playfair Display", serif; letter-spacing: .22em; color: #f4efe6; text-decoration: none; }
+#branding #site-name a span { color: var(--jp-gold); }
+.ver-tienda { order: 1; margin-right: 22px; padding: 7px 14px; border: 1px solid var(--jp-gold-deep); border-radius: 999px; font-size: .75rem; letter-spacing: .06em; color: var(--jp-gold-soft) !important; text-decoration: none; }
+.ver-tienda::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 8px; border-radius: 50%; background: #6fdc8c; box-shadow: 0 0 0 0 #6fdc8c88; animation: jp-pulso 2s infinite; }
+.ver-tienda:hover { background: var(--jp-gold); color: #101116 !important; }
+@keyframes jp-pulso { 70% { box-shadow: 0 0 0 7px #6fdc8c00; } 100% { box-shadow: 0 0 0 0 #6fdc8c00; } }
+#user-tools { order: 2; font-size: .75rem; letter-spacing: .03em; color: var(--body-quiet-color); }
+#user-tools a, #user-tools button { color: var(--jp-gold-soft); border: 0; }
+#user-tools a:hover, #user-tools button:hover { color: #fff; }
+
+div.breadcrumbs { padding: 12px 32px; font-size: .78rem; background: var(--breadcrumbs-bg); border-bottom: 1px solid var(--hairline-color); }
+
+/* ---------- Contenido ---------- */
+#content { padding: 26px 32px 56px; }
+#content h1 { margin: 0 0 22px; font: 700 2rem/1.15 Georgia, "Playfair Display", serif; letter-spacing: .01em; color: #f4efe6; }
+#content h1::after { content: ""; display: block; width: 46px; height: 3px; margin-top: 10px; background: var(--jp-gold); border-radius: 3px; }
+#content h2 { color: var(--jp-gold-soft); }
+
+/* Tarjetas */
+.module, .inline-group, fieldset.module {
+  background: #14171d; border: 1px solid var(--hairline-color); border-radius: var(--jp-radius);
+  box-shadow: var(--jp-shadow); overflow: hidden; margin-bottom: 22px;
+}
+.module h2, .module caption, .inline-group h2 {
+  background: linear-gradient(90deg, #1b1f27, #14171d); color: var(--jp-gold-soft);
+  padding: 13px 18px; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+  border-bottom: 1px solid var(--hairline-color);
+}
+.module h2 a, .module caption a { color: var(--jp-gold-soft); }
+.module td, .module th { border-color: var(--hairline-color); }
+.module th a:link, .module th a:visited { color: #f4efe6; }
+.module tr:hover td, .module tr:hover th { background: #1a1e26; }
+.dashboard .module table th { width: 100%; }
+.addlink, .changelink { color: var(--jp-gold); }
+.addlink { background-image: none !important; padding-left: 0; }
+.addlink::before { content: "+ "; font-weight: 700; }
+
+/* Botones */
+.button, input[type=submit], input[type=button], .submit-row input, a.button {
+  background: var(--jp-gold); color: #101116; border: 0; border-radius: 999px;
+  padding: 10px 20px; font-weight: 700; letter-spacing: .03em; transition: background .15s, transform .15s;
+}
+.button:hover, input[type=submit]:hover, input[type=button]:hover, .submit-row input:hover, a.button:hover { background: var(--jp-gold-soft); color: #101116; transform: translateY(-1px); }
+.submit-row input.default { background: var(--jp-gold); }
+.submit-row a.deletelink, .submit-row .deletelink-box a { background: var(--delete-button-bg); color: #fff; border-radius: 999px; padding: 10px 18px; }
+.submit-row a.deletelink:hover { background: var(--delete-button-hover-bg); }
+.submit-row { background: #14171d; border: 1px solid var(--hairline-color); border-radius: var(--jp-radius); padding: 14px 18px; box-shadow: var(--jp-shadow); }
+.object-tools a, .object-tools a:link, .object-tools a:visited { background: var(--jp-gold) !important; color: #101116 !important; border-radius: 999px !important; padding: 8px 16px !important; font-weight: 700; }
+.object-tools a:hover { background: var(--jp-gold-soft) !important; }
+
+/* Formularios */
+input[type=text], input[type=password], input[type=email], input[type=url], input[type=number],
+input[type=tel], input[type=search], input[type=date], input[type=time], textarea, select,
+.vTextField, .vLargeTextField {
+  background: #0d0f14; color: #f4efe6; border: 1px solid var(--border-color); border-radius: 9px; padding: 8px 11px;
+}
+select { padding-top: 0; padding-bottom: 0; }   /* Django fija la altura del select */
+input:focus, textarea:focus, select:focus { border-color: var(--jp-gold); box-shadow: 0 0 0 3px #c8ad7f33; outline: 0; }
+.form-row { border-bottom: 1px solid var(--hairline-color); padding: 14px 18px; }
+label, .aligned label { color: #cfcac0; font-weight: 600; }
+.help, .help-tooltip, form .aligned p.help, form .aligned div.help { color: var(--body-quiet-color); }
+.errornote, ul.errorlist { border-radius: 10px; }
+.errorlist li { background: var(--message-error-bg); color: #ffd7d3; }
+input[type=checkbox], input[type=radio] { accent-color: var(--jp-gold); }
+
+/* Listados */
+#changelist .results { border-radius: var(--jp-radius); overflow-x: auto; border: 1px solid var(--hairline-color); }
+#changelist table thead th { background: #1b1f27; color: var(--jp-gold-soft); font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid var(--border-color); }
+#changelist table thead th a, #changelist table thead th .text a { color: var(--jp-gold-soft); }
+#changelist table tbody tr:nth-child(even) { background: #11141a; }
+#changelist table tbody tr:hover { background: #1c2029; }
+#changelist table tbody tr.selected { background: var(--selected-row); }
+#changelist-search input[type=text] { min-width: 280px; }
+#changelist-filter { background: #14171d; border: 1px solid var(--hairline-color); border-radius: var(--jp-radius); overflow: hidden; box-shadow: var(--jp-shadow); }
+#changelist-filter h2 { background: #1b1f27; color: var(--jp-gold-soft); font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+#changelist-filter li.selected a { color: var(--jp-gold); font-weight: 700; }
+.actions { background: #14171d; border-color: var(--hairline-color); }
+.paginator a:not(.showall), .paginator .this-page { border-radius: 8px; }
+.paginator .this-page, .paginator a[aria-current="page"] { background: var(--jp-gold); color: #101116; }
+
+/* Mensajes */
+ul.messagelist li { border-radius: 10px; border: 1px solid var(--hairline-color); color: #f4efe6; }
+
+/* Menú lateral */
+#nav-sidebar { background: #0b0d11; border-right: 1px solid var(--hairline-color); }
+#nav-sidebar .module { box-shadow: none; border: 0; border-radius: 0; background: transparent; }
+#nav-sidebar .current-model { background: var(--selected-row); }
+#nav-sidebar .current-app .section:link, #nav-sidebar .current-app .section:visited { color: var(--jp-gold); }
+.toggle-nav-sidebar { background: #0b0d11; border-color: var(--hairline-color); color: var(--jp-gold); }
+
+/* Autocompletado (autocomplete_fields) */
+.select2-container--admin-autocomplete .select2-selection--single,
+.select2-container--admin-autocomplete .select2-selection--multiple { background: #0d0f14; border-color: var(--border-color); border-radius: 9px; }
+.select2-dropdown { background: #14171d; border-color: var(--border-color); }
+.select2-container--admin-autocomplete .select2-results__option--highlighted[aria-selected] { background: var(--jp-gold); color: #101116; }
+
+/* Inicio: "Acciones recientes" */
+#content-related .module { background: #14171d; }
+
+/* Login */
+.login #container { border: 1px solid var(--hairline-color); border-radius: 18px; background: #14171d; box-shadow: var(--jp-shadow); overflow: hidden; }
+.login #header { position: static; justify-content: center; box-shadow: none; }
+.login #content { padding: 24px; }
+.login #content h1::after { display: none; }
+
+@media (max-width: 767px) {
+  #header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+  .ver-tienda { order: 3; margin-right: 0; }
+  #content { padding: 16px; }
+  #content h1 { font-size: 1.5rem; }
+  #branding #site-name a { font-size: 1rem; letter-spacing: .14em; }
+}

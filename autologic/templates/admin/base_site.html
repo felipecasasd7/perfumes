@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | Jean Paul Parfums{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}">JEAN PAUL <span>PARFUMS</span></a></div>
+{% endblock %}
+{% block extrastyle %}{{ block.super }}
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'admin/css/jeanpaul-admin.css' %}">
+{% endblock %}
+{# Acceso directo a la tienda: los cambios se ven allí en vivo, sin recargar. #}
+{% block nav-global %}{% if has_permission %}<a class="ver-tienda" href="{% url 'perfumes:catalogo' %}" target="_blank" rel="noopener">Ver tienda en vivo ↗</a>{% endif %}{% endblock %}

@@ -1,0 +1,56 @@
+{% load static %}{% load perfumes_formatos %}
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JEAN PAUL PARFUMS — Perfumería</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'perfumes/perfumes.css' %}">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+ <div class="container"><a class="navbar-brand" href="#inicio">JEAN PAUL PARFUMS<span>.</span></a>
+ <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu"><span class="navbar-toggler-icon"></span></button>
+ <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto align-items-lg-center">
+ <li class="nav-item"><a class="nav-link" href="#catalogo">Perfumes</a></li><li class="nav-item"><a class="nav-link" href="#marcas">Marcas</a></li><li class="nav-item"><a class="nav-link" href="{% url 'perfumes:catalogo' %}?genero=hombre#catalogo">Hombre</a></li>
+ <li class="nav-item"><a class="nav-link" href="{% url 'perfumes:catalogo' %}?genero=mujer#catalogo">Mujer</a></li>
+ <li class="nav-item"><a class="nav-link cart-nav-link" href="{% url 'perfumes:pedido' %}">Mi pedido <span class="cart-count" data-cart-count>0</span></a></li>
+</ul></div></div>
+</nav>
+<header class="hero" id="inicio"><div class="hero-shade"></div><div class="container hero-inner">
+ <p class="eyebrow">EL ARTE DE DEJAR HUELLA</p><h1>Una fragancia.<br><em>Tu identidad.</em></h1>
+ <p class="hero-copy">Descubre aromas que hablan de ti. Explora nuestra selección y encuentra tu próxima firma olfativa.</p>
+ <a class="gold-button" href="#catalogo">Descubrir colección <span>↗</span></a>
+</div><div class="hero-note">EAU DE PARFUM · EAU DE TOILETTE · NICHE</div></header>
+<main>
+<section class="intro container"><div><p class="eyebrow dark">SELECCIÓN CURADA</p><h2>Los aromas <em>del momento</em></h2></div><p>Clásicos inolvidables y nuevos favoritos, seleccionados para cada personalidad y ocasión.</p></section>
+<section class="featured container" data-live="destacados"><div class="section-top"><h3>Favoritos de la temporada</h3><span>01 — DESTACADOS</span></div>
+<div class="row g-4">{% for perfume in destacados %}<div class="col-6 col-lg-3"><article class="product-card">
+<a href="{% url 'perfumes:detalle' perfume.pk %}" class="product-image">{% if perfume.imagen_catalogo %}<img src="{{ perfume.imagen_catalogo }}" alt="{{ perfume.nombre }}">{% else %}<div class="bottle-placeholder"><span>É</span></div>{% endif %}<b>DESTACADO</b></a>
+<div class="product-info"><small>{{ perfume.marca }} · {{ perfume.get_tipo_producto_display }}</small><h4>{{ perfume.nombre }}</h4><p>{{ perfume.get_familia_display }} · {{ perfume.concentracion }}</p>
+<strong>Desde {{ perfume.precio|cop }}</strong><a class="detail-link" href="{% url 'perfumes:detalle' perfume.pk %}">Ver detalles ↗</a></div></article></div>{% empty %}<p class="empty">Añade perfumes destacados desde el panel de administración.</p>{% endfor %}</div></section>
+<section class="product-types container" id="tipos">
+<div class="section-top"><div><p class="eyebrow dark">NUESTRA SELECCIÓN</p><h2>Encuentra tu <em>versión ideal</em></h2></div><span>02 — COLECCIONES JEAN PAUL PARFUMS</span></div>
+<div class="type-grid">
+<a href="{% url 'perfumes:catalogo' %}?tipo=original#catalogo"><span>01</span><h3>Originales</h3><p>Fragancias auténticas de sus casas creadoras.</p><b>Explorar originales ↗</b></a>
+<a href="{% url 'perfumes:catalogo' %}?tipo=replica#catalogo"><span>02</span><h3>Réplicas</h3><p>Alternativas inspiradas en perfiles olfativos reconocidos.</p><b>Explorar réplicas ↗</b></a>
+<a href="{% url 'perfumes:catalogo' %}?tipo=catalogo#catalogo"><span>03</span><h3>Catálogo</h3><p>Descubre todas las referencias disponibles en nuestra selección.</p><b>Ver catálogo ↗</b></a>
+</div></section>
+<section class="catalog-section" id="catalogo" data-live="catalogo"><div class="container"><div class="section-top"><div><p class="eyebrow dark">ENCUENTRA TU ESENCIA</p><h2>Explora la colección</h2></div><span>04 — CATÁLOGO</span></div>
+<div class="filters"><a class="{% if not genero_actual and not tipo_actual %}active{% endif %}" href="{% url 'perfumes:catalogo' %}">Todos</a>
+<a class="{% if tipo_actual == 'original' %}active{% endif %}" href="?tipo=original#catalogo">Originales</a><a class="{% if tipo_actual == 'replica' %}active{% endif %}" href="?tipo=replica#catalogo">Réplicas</a><a class="{% if tipo_actual == 'catalogo' %}active{% endif %}" href="?tipo=catalogo#catalogo">Catálogo</a><a class="{% if genero_actual == 'hombre' %}active{% endif %}" href="?genero=hombre#catalogo">Hombre</a><a class="{% if genero_actual == 'mujer' %}active{% endif %}" href="?genero=mujer#catalogo">Mujer</a><a class="{% if genero_actual == 'unisex' %}active{% endif %}" href="?genero=unisex#catalogo">Unisex</a>
+<form method="get" action="{% url 'perfumes:catalogo' %}#catalogo" class="family-filter"><input type="hidden" name="genero" value="{{ genero_actual }}"><select name="familia" onchange="this.form.submit()"><option value="">Todas las familias olfativas</option>{% for value,label in familias %}<option value="{{ value }}" {% if familia_actual == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></form></div>
+<div class="row g-4">{% for perfume in perfumes %}<div class="col-6 col-lg-3"><article class="product-card">
+<a href="{% url 'perfumes:detalle' perfume.pk %}" class="product-image product-image-link">{% if perfume.imagen_catalogo %}<img src="{{ perfume.imagen_catalogo }}" alt="{{ perfume.nombre }}">{% else %}<div class="bottle-placeholder"><span>É</span></div>{% endif %}<b>{{ perfume.get_tipo_producto_display|upper }}</b></a>
+<div class="product-info"><small>{{ perfume.marca }}</small><h4>{{ perfume.nombre }}</h4><p>{{ perfume.get_familia_display }} · {{ perfume.concentracion }}</p>
+<strong>Desde {{ perfume.precio|cop }}</strong>
+<a class="detail-link" href="{% url 'perfumes:detalle' perfume.pk %}">Ver fragancia y presentaciones ↗</a></div></article></div>{% empty %}<div class="col-12"><p class="empty">No encontramos perfumes con esos filtros. Prueba otra familia olfativa o categoría.</p></div>{% endfor %}</div></div></section>
+<section class="gender-banners container"><a class="gender-card men" href="{% url 'perfumes:catalogo' %}?genero=hombre#catalogo"><span>PARA ÉL</span><h2>Presencia<br><em>inolvidable.</em></h2><b>Explorar hombre ↗</b></a><a class="gender-card women" href="{% url 'perfumes:catalogo' %}?genero=mujer#catalogo"><span>PARA ELLA</span><h2>Una esencia<br><em>propia.</em></h2><b>Explorar mujer ↗</b></a></section>
+<section class="brands-section" id="marcas" data-live="marcas"><div class="container"><div class="section-top"><div><p class="eyebrow">FIRMAS ICÓNICAS</p><h2>Marcas <em>que inspiran</em></h2></div><span>05 — MARCAS</span></div><div class="brand-grid">{% for marca in marcas %}<a class="brand-card" href="{% url 'perfumes:catalogo' %}?marca={{ marca.id }}#catalogo">{% if marca.imagen %}<img src="{{ marca.imagen.url }}" alt="{{ marca.nombre }}">{% else %}<span>{{ marca.nombre }}</span>{% endif %}<small>{{ marca.perfumes.count }} fragancias</small></a>{% empty %}<p class="empty">Añade tus marcas desde el administrador para mostrarlas aquí.</p>{% endfor %}</div></div></section>
+</main>
+<footer><div class="container"><a class="navbar-brand" href="#inicio">JEAN PAUL PARFUMS<span>.</span></a><p>Encuentra el aroma que cuenta tu historia.</p><small>© {% now "Y" %} JEAN PAUL PARFUMS · Todos los derechos reservados.</small></div></footer>
+<script src="{% static 'perfumes/carrito.js' %}"></script>
+<script>window.CATALOGO_VERSION_URL="{% url 'perfumes:version' %}";window.CATALOGO_VERSION={{ version_catalogo }};</script>
+<script src="{% static 'perfumes/live.js' %}"></script><script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body></html>
